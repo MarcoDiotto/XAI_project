@@ -10,10 +10,10 @@ fitting and evaluation separate. ✅
 5) Compare these findings with manually checked input edits whose expected effects are stated, and activation
 interventions along the concept directions. ✅
 
-6) Choose intervention strengths on validation data and include matched random-direction controls. 
+6) Choose intervention strengths on validation data and include matched random-direction controls. ✅
 
 7) Inspect disagreements and unintended effects, distinguishing concept detection from measured predictive
-influence.
+influence. ✅
 
 
 Symbols:
