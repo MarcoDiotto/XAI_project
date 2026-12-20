@@ -15,7 +15,7 @@ interventions along the concept directions. ✅
 7) Inspect disagreements and unintended effects, distinguishing concept detection from measured predictive
 influence. ✅
 
-8) Train or apply sparse autoencoders on target layers, evaluate sparsity and reconstruction fidelity, inspect latent activations, and test concept alignment and causal effects. 
+8) Train or apply sparse autoencoders on target layers, evaluate sparsity and reconstruction fidelity, inspect latent activations, and test concept alignment and causal effects. 🔃
 
 9) Steer model activations by scaling concept directions from probes or sparse autoencoder latents, and measure how impact grows with intervention strength against controls. 
 
