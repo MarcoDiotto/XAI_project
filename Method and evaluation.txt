@@ -21,7 +21,7 @@ influence. ✅
 
 10) Inspect and find examples across all combinations of concept presence and concept usage by the model. ✅
 
-11) Fine-tune the model on the task dataset and compare task performance and concept behaviour against the baseline. 
+11) Fine-tune the model on the task dataset and compare task performance and concept behaviour against the baseline. ✅
 
 
 Symbols:
