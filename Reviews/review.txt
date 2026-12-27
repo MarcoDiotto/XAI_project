@@ -1,0 +1,100 @@
+PROGETTO XAI - P9
+
+- STEP 1 Baseline + activation pooling e classification score
+Ok scelta di dynasent, necessario notare il domain shift per il finetuning dei modelli che abbiamo scelto.
+
+Per la scelta di classification scores come attivazioni pre softmax: paper di TCAV
+Per mean pooling notare che non usiamo solamente <s> perché l'informazione non è necessariamente concentrata solamente su <s> ma su tutti i token. Reimers & Gurevych - Sentence-BERT
+
+"our observation that the mean pooling strategy retains or improves [CLS] performance in most layers in our probing tasks" (Exploring the Role of BERT Token Representations to Explain Sentence Probing Results (EMNLP 2021), https://arxiv.org/pdf/2104.01477)
+
+
+- STEP 2 Layer probing + cav validation
+Ok regex per estrazione concetti ma va difesa: trasparent e facile da auditare ma può dare vita a confound.
+Uso di layer probing per selezionare i layers: il professore scrive "select the analysed layers using validation examples". Comunque difendibile perché utilizziamo le attivazioni degli esempi di validazione per le separazioni. Il professore dice di usare le shuffled labels.
+
+Visto che i layer hanno tutti roc_auc alta selezioniamo early, middle e final layer:
+
+"We employ the edge probing task suite to explore how the different layers of the BERT network can
+resolve syntactic and semantic structure within a sentence. We present two complementary measurements: scalar mixing weights, learned from a training corpus and cumulative scoring, measured on an evaluation set, and show that a consistent ordering emerges" (RT Rediscovers the Classical NLP Pipeline, https://aclanthology.org/P19-1452.pdf)
+
+Relativamente all'uso di probing:
+
+"Yet recent improvements to the framework [of probing], such as better controls and metrics, allow us to make relative claims and answer questions like how extractable a property is from a representation. And causal approaches (Section 4.3) may reveal which properties are used by the original model." (Belinkov (2022) — Probing Classifiers: Promises, Shortcomings, and Advances, https://arxiv.org/pdf/2102.12452)
+
+- STEP 3 Concept direction learning e TCAV evaluaion
+
+Attenzione, qui usiamo il test set (eval df) ma solo per fare valutazioni, qui nonc'è alcuna selezione!
+
+Segnare la piccola differenza rispetto al paper TCAV classico, noi calcoliamo il gradiente rispetto al mean pooling e non rispetto all'attivazione del layer -> ok perché lavoriamo con il testo.
+
+Metriche canoniche: tcav_frac>0, rnd_frac>0, sonole stesse usate nel paper di TCAV
+Step 3.2: ho rimosso le metriche non canoniche e aggiunto semplicemente i pvalues
+
+Paper di riferimento: TCAV
+
+- STEP 4 Lexical control
+
+Richiesti dal professore, no paper di riferimento
+
+Nello step 4.1 verifichiamo se i nostri cav si comportano diversamente da quelli fittati su una direzione neutra (su frasi prive di concetti). Tutte le metriche usate sono vere, tranne mean_diff, che comunque è un semplice identificatiore di come cambia la differenza media fra cav score reali e di conrollo
+
+
+Step 4.2 verifica se i cav dipendono dalla lungheza del testo invece che dal solo concetto. Utilizza sempre metriche standard, eccezion fatta per len_pos/neg che non è una metrica ma un semplice controllo di bilanciamento. 
+
+In questo caso non utilizziamo direttamente metodi dei paper per motivi di hardware/tempo ma comunque usiamo una metodologia onesta. Da gemini: Sebbene la letteratura adotti spesso controlli di deconfounding più sofisticati rispetto ai nostri due controlli lessicali (parole neutre su frasi prive dei concetti target e accoppiamento euristico per lunghezza), il disegno complessivo si rifà a principi consolidati: selettività tramite baseline di controllo (Hewitt & Liang, 2019), sensibilità concettuale e controlli casuali (Kim et al., 2018), attenzione alle scorciatoie lessicali (McCoy et al., 2019) e separazione tra decodificabilità e influenza causale (Elazar et al., 2021).
+
+- STEP 5 Input edits e activation interventions
+
+Per quanto riguarda gli input edits non c'è molto da dire, abbiamo seguito la scaletta del prof e utilizzato la differenza dei logits, che non è una metrica standard(!!!!!!!!) ma che in questo caso viene usata solamente per mostrare come cambiano i logits dopo gli interventi.
+
+Rimossa parte di intervention. Ridondante!
+
+STEP 6 Intervention stenghts e matched random direction controls
+
+Step 6.2 Selezioniamo l'alpha (da una griglia prestabilita) che massimizza l'effetto sul validation set. Qui dobbiamo cambiare le metriche con altre più ufficiali:
+* d_pos, d_neg_ d_neu non sono metriche ufficiali ma ci danno un'idea di cosa sta succedendo
+* flip_rate, rnd_flip per flip rate
+* kl_div, rnd_kl_div come misura di costo distribuzionale
+
+Step 6.2 Non esistendo uno standard in letteratura per la scelta dell'alpha migliore abbiamo optato per una scelta metodologica che rispettasse al meglio semplicità e chiarezza nella selezione: la frontiera di Pareto, ovvero l'insieme delle soluzioni di compromesso "non dominate" quando devi ottimizzare più obiettivi in contrasto tra loro: su questa curva non puoi migliorare un obiettivo senza peggiorarne almeno un altro. (https://it.wikipedia.org/wiki/Ottimo_paretiano)
+
+
+Da Activation Addition: Steering Language Models Without Optimization prendiamo l'idea di variare la forza dell'iniezione additiva (additive steering)
+
+- STEP 7 Held out evaluation of additive steering, unintended effects and comparison between detection and causal influence
+
+Qui applichiamo gli alpha dello step 6, nulla da giustificare. Semplice cambio di metriche.
+
+- STEP 8 Sparse Autoencoders (SAEs) — Sparsity, Concept Alignment & Causal Effects
+
+Paper di riferimento: A Survey on Sparse Autoencoders: Interpreting the Internal Mechanisms of Large Language Models”
+
+Addestramento com MSE okay
+
+step successivi con validation set ben difendibili
+
+Ablation nelle slide del corso. Clamping in Scaling Monosemanticity: Extracting Interpretable Features
+from Claude 3 Sonnet (https://arxiv.org/pdf/2605.29358)
+
+- STEP 9 Dose-Response Steering — CAVs vs. Sparse Autoencoder Latents
+
+Controllo fra cav e sae, rimosse metriche non difendibili.
+
+Lo Step 9 valuta l'effetto causale e distributivo dell'intervento sulle attivazioni confrontando vettori CAV, colonne o latenti di Sparse Autoencoder e controlli casuali su un sottoinsieme tenuto da parte, salvando poi tabelle dose-risposta e sintesi di crescita e monotonicita tramite correlazione di Spearman. L'accuratezza statistica e ora maggiore perche la baseline casuale usa piu direzioni riducendo la varianza del confronto, le metriche restano ancorate a variazioni osservabili di flip e divergenza KL senza assi semantici euristici, la normalizzazione dei CAV non viene duplicata e il matching dei latenti di controllo gestisce in modo piu robusto i valori mancanti di frequenza.
+
+- STEP 10: Concept presence and concept usage
+L'uso o non uso dei concetti viene estratto in maniera euristica e poco difendibile, meglio usare linear Erasure, cioè rimuovre linearmente tutta l'informazione sul concetto dallo spazio delle attivazioni e e misurare variazioni di loss/accuracy/kl rispetto a rimuovere uno spazio casuale della stessa dimensione. Poi possiamo usare two sided t-test del tcav score rispetto alle direzioni casuali (già fatto prima, ma qui possiamo rapportarla alle metrice di present_used / resistant / spurious / inert)
+
+Controlli diversi per SAE e CAB:
+* CAV e SAE_wdec_rank1 hanno media su direzioni casuali
+* SAE_latent_zero ha azzeramento di un latente casuale
+
+Ravfogel et al. (2020) — Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection (INLP): motiva l'idea di rimuovere informazione lungo sottospazi lineari tramite proiezione nel nullspace (a cui si avvicina la proiezione rank-1), pur con i limiti della rimozione lineare.
+
+Belrose et al. (2023) — LEACE: Perfect Linear Concept Erasure in Closed Form: utile da citare proprio per la cautela metodologica (una proiezione rank-1 su una singola direzione o colonna di W_dec non equivale a un concept erasure completo/ottimale).
+
+
+
+EXTRA: difendere bene scelta layer e regex per concetti. Possibilità di aggiungere activation interventions per maggiore profondità.
+
