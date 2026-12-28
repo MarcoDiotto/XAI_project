@@ -1,0 +1,13 @@
+layer,concept,best_latent_id,best_latent_auc,shuffled_auc,cos_to_cav,sparse_probe_auc,probe_nnz,firing_freq
+L02,has_negation,2600,0.966,0.5252,0.2632,0.9898,39,0.915
+L02,has_contrast,147,0.932,0.5005,0.3233,0.9985,32,0.545
+L02,has_strong_polarity,2858,0.8265,0.519,0.007,0.894,67,0.9033
+L04,has_negation,1310,0.9189,0.4389,0.0812,0.9957,57,0.9267
+L04,has_contrast,858,0.8086,0.5372,0.0424,0.9665,67,0.515
+L04,has_strong_polarity,913,0.8696,0.493,0.0304,0.9236,55,1.0
+L05,has_negation,1512,0.919,0.4281,0.1748,0.9944,45,1.0
+L05,has_contrast,1115,0.7969,0.5163,0.0695,0.8948,67,0.9967
+L05,has_strong_polarity,97,0.8438,0.4616,0.0321,0.9575,50,0.4567
+L06,has_negation,211,0.8643,0.4843,0.1678,0.9674,34,0.7333
+L06,has_contrast,861,0.7646,0.5208,0.0341,0.8803,26,0.5217
+L06,has_strong_polarity,906,0.8688,0.4815,0.0463,0.9537,19,0.5833

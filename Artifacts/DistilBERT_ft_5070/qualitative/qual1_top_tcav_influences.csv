@@ -1,0 +1,28 @@
+model,layer,class,concept,rank,derivative,has_concept,text
+DistilBERT-FT,L06,negative,has_negation,1,0.00099,0,This town needs an enema!!
+DistilBERT-FT,L06,negative,has_negation,2,0.00091,0,"Most importantly, treat your customers with respect!!"
+DistilBERT-FT,L06,negative,has_negation,3,0.00079,0,They CHASED us out!
+DistilBERT-FT,L06,negative,has_contrast,1,0.00223,1,Very small inside though.
+DistilBERT-FT,L06,negative,has_contrast,2,0.00218,0,It gets very crowded.
+DistilBERT-FT,L06,negative,has_contrast,3,0.0018,0,Faked me out again.
+DistilBERT-FT,L06,negative,has_strong_polarity,1,0.00081,0,She played us.
+DistilBERT-FT,L06,negative,has_strong_polarity,2,0.00078,0,We were stranded at our RV site.
+DistilBERT-FT,L06,negative,has_strong_polarity,3,0.00073,0,Wouldn't even try it.
+DistilBERT-FT,L06,neutral,has_negation,1,0.00054,1,I didn't hate or love the veggie quiche.
+DistilBERT-FT,L06,neutral,has_negation,2,0.00046,1,If you cleaned regularly there will be no dust inside.
+DistilBERT-FT,L06,neutral,has_negation,3,0.00044,0,It's getting smoother and harder to justify cooking anymore...
+DistilBERT-FT,L06,neutral,has_contrast,1,0.00144,0,2nd stay here.
+DistilBERT-FT,L06,neutral,has_contrast,2,0.00107,0,Called to obtain a quote.
+DistilBERT-FT,L06,neutral,has_contrast,3,0.00107,0,I  came here on monday
+DistilBERT-FT,L06,neutral,has_strong_polarity,1,0.00063,0,I watched this show.
+DistilBERT-FT,L06,neutral,has_strong_polarity,2,0.00052,0,Friday | 11am - 10pm.
+DistilBERT-FT,L06,neutral,has_strong_polarity,3,0.00047,0,The W Hotel Scottsdale Arizona.
+DistilBERT-FT,L06,positive,has_negation,1,0.00171,0,F-U-N!
+DistilBERT-FT,L06,positive,has_negation,2,0.00164,0,It was fun.
+DistilBERT-FT,L06,positive,has_negation,3,0.00137,0,Cheap drinks.
+DistilBERT-FT,L06,positive,has_contrast,1,0.00114,0,Lick the bowl good.
+DistilBERT-FT,L06,positive,has_contrast,2,0.00106,0,They are super cheap!
+DistilBERT-FT,L06,positive,has_contrast,3,0.00106,0,It was fun.
+DistilBERT-FT,L06,positive,has_strong_polarity,1,0.00247,0,It was fun.
+DistilBERT-FT,L06,positive,has_strong_polarity,2,0.00202,1,I felt wonderful.
+DistilBERT-FT,L06,positive,has_strong_polarity,3,0.00202,1,Chutney was amazing

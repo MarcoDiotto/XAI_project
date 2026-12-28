@@ -1,0 +1,13 @@
+model,concept,layer,rel_depth,roc_auc,roc_auc_shuffled,roc_auc_shuffled_std,selectivity,len_pos_mean,len_neg_mean,cav_cos,std_auc,lm_auc
+DistilBERT-FT,has_negation,L02,0.3333,0.9919,0.4991,0.0089,0.4928,15.66,14.67,0.7382,0.994,0.9909
+DistilBERT-FT,has_negation,L04,0.6667,0.9921,0.5002,0.0089,0.4918,15.66,14.67,0.6205,0.994,0.993
+DistilBERT-FT,has_negation,L05,0.8333,0.9882,0.4998,0.009,0.4884,15.66,14.67,0.5596,0.9917,0.9907
+DistilBERT-FT,has_negation,L06,1.0,0.9761,0.5002,0.0087,0.4759,15.66,14.67,0.5691,0.9803,0.9831
+DistilBERT-FT,has_contrast,L02,0.3333,0.9679,0.4959,0.0155,0.472,18.9,17.78,0.688,0.9652,0.9486
+DistilBERT-FT,has_contrast,L04,0.6667,0.9582,0.4979,0.0137,0.4603,18.9,17.78,0.5818,0.9423,0.9443
+DistilBERT-FT,has_contrast,L05,0.8333,0.9248,0.4969,0.0134,0.4279,18.9,17.78,0.4886,0.9116,0.9169
+DistilBERT-FT,has_contrast,L06,1.0,0.8913,0.5006,0.012,0.3908,18.9,17.78,0.5213,0.8983,0.8785
+DistilBERT-FT,has_strong_polarity,L02,0.3333,0.923,0.5002,0.0152,0.4228,16.24,15.53,0.5548,0.9538,0.96
+DistilBERT-FT,has_strong_polarity,L04,0.6667,0.9347,0.5018,0.0167,0.4328,16.24,15.53,0.4701,0.9781,0.9762
+DistilBERT-FT,has_strong_polarity,L05,0.8333,0.9539,0.5046,0.0188,0.4494,16.24,15.53,0.4981,0.9726,0.9491
+DistilBERT-FT,has_strong_polarity,L06,1.0,0.9568,0.502,0.0204,0.4548,16.24,15.53,0.5482,0.9672,0.9444
