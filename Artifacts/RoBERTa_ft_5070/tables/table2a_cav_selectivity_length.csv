@@ -1,0 +1,10 @@
+model,concept,layer,rel_depth,roc_auc,roc_auc_shuffled,roc_auc_shuffled_std,selectivity,len_pos_mean,len_neg_mean,cav_cos,std_auc,lm_auc
+RoBERTa-FT,has_negation,L03,0.25,0.9936,0.4987,0.0088,0.4949,15.66,14.67,0.7491,0.9935,0.9937
+RoBERTa-FT,has_negation,L07,0.5833,0.9803,0.498,0.0089,0.4823,15.66,14.67,0.5915,0.983,0.9673
+RoBERTa-FT,has_negation,L12,1.0,0.8895,0.4994,0.0087,0.3902,15.66,14.67,0.3489,0.9037,0.8609
+RoBERTa-FT,has_contrast,L03,0.25,0.9655,0.4961,0.0152,0.4694,18.9,17.78,0.6892,0.9639,0.9544
+RoBERTa-FT,has_contrast,L07,0.5833,0.9499,0.4977,0.0123,0.4522,18.9,17.78,0.57,0.9674,0.949
+RoBERTa-FT,has_contrast,L12,1.0,0.8114,0.4981,0.0142,0.3133,18.9,17.78,0.2908,0.8088,0.8332
+RoBERTa-FT,has_strong_polarity,L03,0.25,0.9482,0.5008,0.0196,0.4475,16.24,15.53,0.5634,0.9699,0.9656
+RoBERTa-FT,has_strong_polarity,L07,0.5833,0.91,0.5038,0.018,0.4062,16.24,15.53,0.4613,0.9404,0.9409
+RoBERTa-FT,has_strong_polarity,L12,1.0,0.9009,0.5008,0.0199,0.4001,16.24,15.53,0.2982,0.9099,0.8983

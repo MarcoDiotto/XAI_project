@@ -1,0 +1,4 @@
+model,layer,layer_idx,rel_depth,n_layers_total
+RoBERTa-FT,L03,2,0.25,12
+RoBERTa-FT,L07,6,0.5833,12
+RoBERTa-FT,L12,11,1.0,12

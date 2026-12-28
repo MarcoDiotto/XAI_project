@@ -1,0 +1,28 @@
+model,layer,class,concept,rank,derivative,has_concept,text
+RoBERTa-FT,L07,negative,has_negation,1,0.02084,0,They CHASED us out!
+RoBERTa-FT,L07,negative,has_negation,2,0.01911,0,"Most importantly, treat your customers with respect!!"
+RoBERTa-FT,L07,negative,has_negation,3,0.01875,0,Finally  20!minuets later seated!
+RoBERTa-FT,L07,negative,has_contrast,1,0.00776,0,and gave me attitude!!!
+RoBERTa-FT,L07,negative,has_contrast,2,0.00765,0,"I said yes Ben, hes a jerk."
+RoBERTa-FT,L07,negative,has_contrast,3,0.00737,0,Finally  20!minuets later seated!
+RoBERTa-FT,L07,negative,has_strong_polarity,1,0.03151,0,No jerk.
+RoBERTa-FT,L07,negative,has_strong_polarity,2,0.01964,0,"Most importantly, treat your customers with respect!!"
+RoBERTa-FT,L07,negative,has_strong_polarity,3,0.01567,0,She played us.
+RoBERTa-FT,L07,neutral,has_negation,1,0.00849,1,"Well, unless you do not like their thin crust."
+RoBERTa-FT,L07,neutral,has_negation,2,0.00746,0,Would be done today!
+RoBERTa-FT,L07,neutral,has_negation,3,0.00726,1,If you cleaned regularly there will be no dust inside.
+RoBERTa-FT,L07,neutral,has_contrast,1,0.00854,0,withdrawals must go back to vegas.
+RoBERTa-FT,L07,neutral,has_contrast,2,0.00439,1,"Make sure to bring cash, however, as its cash only!"
+RoBERTa-FT,L07,neutral,has_contrast,3,0.00401,0,I never even bothered before.
+RoBERTa-FT,L07,neutral,has_strong_polarity,1,0.00444,0,So what did they do?
+RoBERTa-FT,L07,neutral,has_strong_polarity,2,0.00215,0,What's up with that?
+RoBERTa-FT,L07,neutral,has_strong_polarity,3,0.00136,0,When the group visited from Cali there were only vegan options as far as they were concerned.
+RoBERTa-FT,L07,positive,has_negation,1,0.0156,0,kids are allowed
+RoBERTa-FT,L07,positive,has_negation,2,0.00796,0,They were huge.
+RoBERTa-FT,L07,positive,has_negation,3,0.00751,0,Lick the bowl good.
+RoBERTa-FT,L07,positive,has_contrast,1,0.02859,0,Right is looking jacked up!
+RoBERTa-FT,L07,positive,has_contrast,2,0.02151,0,Way better for sure!
+RoBERTa-FT,L07,positive,has_contrast,3,0.0211,0,MAJOR POINTS!
+RoBERTa-FT,L07,positive,has_strong_polarity,1,0.01744,0,They were huge.
+RoBERTa-FT,L07,positive,has_strong_polarity,2,0.01599,0,Lmfao
+RoBERTa-FT,L07,positive,has_strong_polarity,3,0.01242,0,They should keep doing what they are doing.
