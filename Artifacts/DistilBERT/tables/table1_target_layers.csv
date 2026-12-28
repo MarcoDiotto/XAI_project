@@ -1,0 +1,5 @@
+model,layer,layer_idx,rel_depth,n_layers_total
+DistilBERT,L02,1,0.3333,6
+DistilBERT,L04,3,0.6667,6
+DistilBERT,L05,4,0.8333,6
+DistilBERT,L06,5,1.0,6
