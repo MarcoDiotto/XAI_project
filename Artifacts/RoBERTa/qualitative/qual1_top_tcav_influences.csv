@@ -1,0 +1,28 @@
+model,layer,class,concept,rank,derivative,has_concept,text
+RoBERTa,L07,negative,has_negation,1,0.04181,1,No jerk.
+RoBERTa,L07,negative,has_negation,2,0.03368,0,First a last time I take my car there.
+RoBERTa,L07,negative,has_negation,3,0.03005,0,Faked me out again.
+RoBERTa,L07,negative,has_contrast,1,0.01236,0,It gets very crowded.
+RoBERTa,L07,negative,has_contrast,2,0.00832,0,Gets crowded during peek hours.
+RoBERTa,L07,negative,has_contrast,3,0.00748,0,he may betray
+RoBERTa,L07,negative,has_strong_polarity,1,0.03664,0,It gets very crowded.
+RoBERTa,L07,negative,has_strong_polarity,2,0.02542,0,No jerk.
+RoBERTa,L07,negative,has_strong_polarity,3,0.02471,0,They CHASED us out!
+RoBERTa,L07,neutral,has_negation,1,0.00462,0,"Make sure to bring cash, however, as its cash only!"
+RoBERTa,L07,neutral,has_negation,2,0.00221,0,I ordered the steak salad and my partner ordered the chicken tacos.
+RoBERTa,L07,neutral,has_negation,3,0.0019,0,I made a catering order for a project my son was doing at school.
+RoBERTa,L07,neutral,has_contrast,1,0.01035,0,What's up with that?
+RoBERTa,L07,neutral,has_contrast,2,0.0076,0,His name is Ryan Rebelsky.
+RoBERTa,L07,neutral,has_contrast,3,0.0075,0,I split the beans in the ground.
+RoBERTa,L07,neutral,has_strong_polarity,1,0.01018,0,Friday | 11am - 10pm.
+RoBERTa,L07,neutral,has_strong_polarity,2,-0.00043,0,Contact our office if needed.
+RoBERTa,L07,neutral,has_strong_polarity,3,-0.00062,0,We were there in early afternoon.
+RoBERTa,L07,positive,has_negation,1,0.00632,0,Will Def go back to try other items.
+RoBERTa,L07,positive,has_negation,2,0.00475,1,I would hate to not come out here again!
+RoBERTa,L07,positive,has_negation,3,0.00442,0,Huge fan of Korean BBQ.
+RoBERTa,L07,positive,has_contrast,1,0.02098,0,the bathrooms are huuuge!
+RoBERTa,L07,positive,has_contrast,2,0.01928,0,F-U-N!
+RoBERTa,L07,positive,has_contrast,3,0.01554,0,OM NOM FRIGGIN NOM!!!!
+RoBERTa,L07,positive,has_strong_polarity,1,0.03902,0,Not to mention it's dirt cheap.
+RoBERTa,L07,positive,has_strong_polarity,2,0.03863,0,kids are allowed
+RoBERTa,L07,positive,has_strong_polarity,3,0.03466,0,They were huge.

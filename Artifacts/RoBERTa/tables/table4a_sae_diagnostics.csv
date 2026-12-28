@@ -1,0 +1,4 @@
+model,layer,rel_depth,expansion_factor,d_hidden,l1_coeff,max_tokens,stop_epoch,best_epoch,mse,nmse,cos_sim,l0_mean,dead_latent_frac,kl_div_vs_base,pred_agreement
+RoBERTa,L03,0.25,8,6144,0.0005,100000,20,20,0.0266,0.0558,0.9723,140.46,0.0002,0.03984,0.9083
+RoBERTa,L07,0.5833,8,6144,0.0005,100000,14,10,0.03112,0.0507,0.9753,172.08,0.05,0.03203,0.9033
+RoBERTa,L12,1.0,8,6144,0.0005,100000,10,6,0.04985,0.062,0.9696,155.67,0.036,0.00185,0.975

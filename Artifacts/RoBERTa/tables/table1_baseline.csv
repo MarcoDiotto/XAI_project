@@ -1,0 +1,4 @@
+model,split,n_samples,accuracy,macro_f1
+RoBERTa,test_overall,4320,0.6516,0.6495
+RoBERTa,test_R1,3600,0.6611,0.6594
+RoBERTa,test_R2,720,0.6042,0.603
