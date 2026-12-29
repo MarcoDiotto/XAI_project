@@ -1,30 +1,28 @@
 model,layer,class,concept,rank,derivative,has_concept,text
-DistilBERT,L06,negative,has_negation,1,0.00015,1,We had experienced a pipe leak several years ago and it was not a pleasant experience.
-DistilBERT,L06,negative,has_negation,2,0.00013,1,I guess they didn't spend money on sound proofing. It is too loud here.
-DistilBERT,L06,negative,has_negation,3,0.00012,0,"That should alarm you when ALL meat sold in the US is processed with chemicals for preservation, even the expensive ""local"" garbage."
-DistilBERT,L06,negative,has_contrast,1,0.00086,0,and gave me attitude!!!
-DistilBERT,L06,negative,has_contrast,2,0.00086,0,Get with the times!!
-DistilBERT,L06,negative,has_contrast,3,0.00082,0,She played us.
-DistilBERT,L06,negative,has_strong_polarity,1,0.00091,0,No jerk.
-DistilBERT,L06,negative,has_strong_polarity,2,0.00086,0,This is called getto Vons for a reason.
-DistilBERT,L06,negative,has_strong_polarity,3,0.00083,0,he may betray
-DistilBERT,L06,neutral,has_negation,1,0.00397,0,Baked beans !!
-DistilBERT,L06,neutral,has_negation,2,0.00341,0,the time our first dishes.
-DistilBERT,L06,neutral,has_negation,3,0.00304,0,Would be done today!
-DistilBERT,L06,neutral,has_contrast,1,0.00197,0,Anything is possible.
-DistilBERT,L06,neutral,has_contrast,2,0.00194,0,The W Hotel Scottsdale Arizona.
-DistilBERT,L06,neutral,has_contrast,3,0.00194,0,Would be done today!
-DistilBERT,L06,neutral,has_strong_polarity,1,0.00121,0,I watched this show.
-DistilBERT,L06,neutral,has_strong_polarity,2,0.00111,0,Anything is possible.
-DistilBERT,L06,neutral,has_strong_polarity,3,0.00087,0,The W Hotel Scottsdale Arizona.
-DistilBERT,L06,positive,has_negation,1,-0.00018,1,"If you have a kid who likes LEGO but you don't want to spend hundreds of dollars on a handful of pieces, come here for large misc bags for $20 or a pick-n-mix selection starting at something like $5 for a salad bowl container."
-DistilBERT,L06,positive,has_negation,2,-0.00022,0,"Benefit from the coupon, that's when you add the stars like bacon, sauce, etc, etc 
-
-ORDER WAS READY 20mins, also the restaurant calls to confirm your online order and calls again when your order is ready."
-DistilBERT,L06,positive,has_negation,3,-0.00026,0,"The proteins (chicken, beef, pork) are slow cooked in their chile sauces--oh muh goodness, People...  First-timers: I recommend the 5 Street Tacos, this way you can sample most of their proteins & chile flavors (5 small tacos = really filling)."
-DistilBERT,L06,positive,has_contrast,1,0.00029,0,Not to mention it's dirt cheap.
-DistilBERT,L06,positive,has_contrast,2,0.00015,0,I was getting a huge deal so I agreed.
-DistilBERT,L06,positive,has_contrast,3,0.00014,0,F-U-N!
-DistilBERT,L06,positive,has_strong_polarity,1,0.00102,0,kids are allowed
-DistilBERT,L06,positive,has_strong_polarity,2,0.00089,0,I like this stuff.
-DistilBERT,L06,positive,has_strong_polarity,3,0.00084,0,This was okay!
+DistilBERT,L06,negative,has_negation,1,0.00086,1,No jerk.
+DistilBERT,L06,negative,has_negation,2,0.00066,1,They aren't anything to write home about.
+DistilBERT,L06,negative,has_negation,3,0.0006,1,Be warned not to forget anything.
+DistilBERT,L06,negative,has_contrast,1,0.00163,0,She played us.
+DistilBERT,L06,negative,has_contrast,2,0.00153,0,and gave me attitude!!!
+DistilBERT,L06,negative,has_contrast,3,0.00143,0,Get with the times!!
+DistilBERT,L06,negative,has_strong_polarity,1,0.00115,0,No jerk.
+DistilBERT,L06,negative,has_strong_polarity,2,0.00107,0,She played us.
+DistilBERT,L06,negative,has_strong_polarity,3,0.00094,0,The new car was too short.
+DistilBERT,L06,neutral,has_negation,1,0.00309,0,Baked beans !!
+DistilBERT,L06,neutral,has_negation,2,0.0027,0,the time our first dishes.
+DistilBERT,L06,neutral,has_negation,3,0.00262,0,What's that?!
+DistilBERT,L06,neutral,has_contrast,1,0.00183,0,Anything is possible.
+DistilBERT,L06,neutral,has_contrast,2,0.00179,0,The W Hotel Scottsdale Arizona.
+DistilBERT,L06,neutral,has_contrast,3,0.00179,0,A lot of wetlands and lakes.
+DistilBERT,L06,neutral,has_strong_polarity,1,0.00058,0,I watched this show.
+DistilBERT,L06,neutral,has_strong_polarity,2,0.00055,0,"Ok, fine, it happens."
+DistilBERT,L06,neutral,has_strong_polarity,3,0.0004,0,We were in a one bedroom suite.
+DistilBERT,L06,positive,has_negation,1,-1e-05,1,My girlfriend and I could not believe that this tiny place lived up to the hype.
+DistilBERT,L06,positive,has_negation,2,-0.00014,1,"If you have a kid who likes LEGO but you don't want to spend hundreds of dollars on a handful of pieces, come here for large misc bags for $20 or a pick-n-mix selection starting at something like $5 for a salad bowl container."
+DistilBERT,L06,positive,has_negation,3,-0.00018,0,"The Pineville location has picked me up at this address without any issues in the past - I reserved a car, called them an hour or so before I wanted a pickup... clockwork."
+DistilBERT,L06,positive,has_contrast,1,0.00053,0,Lmfao
+DistilBERT,L06,positive,has_contrast,2,0.00051,0,SO GOOOD!!
+DistilBERT,L06,positive,has_contrast,3,0.00049,0,The customer service is great!
+DistilBERT,L06,positive,has_strong_polarity,1,0.00213,1,Love me some egg works.
+DistilBERT,L06,positive,has_strong_polarity,2,0.00207,0,Thanks for reading!
+DistilBERT,L06,positive,has_strong_polarity,3,0.00192,1,The customer service is great!
