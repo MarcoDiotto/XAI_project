@@ -74,6 +74,13 @@ explanation quality, strengths, and limitations of the proposed solution.
 Briefly summarise the contribution and main findings, and suggest
 possible future work.
 
+= Limitations
+Limitations of the paper.
+
+= Way of working
+- AI usage 
+- Work distribution
+
 // ---------- References ----------
 // Aggiungi le voci BibTeX in references.bib.
 // Per includere un esempio senza citarlo nel testo (come \nocite{example}):
