@@ -37,7 +37,7 @@ Paper di riferimento: TCAV
 
 Richiesti dal professore, no paper di riferimento
 
-Nello step 4.1 verifichiamo se i nostri cav si comportano diversamente da quelli fittati su una direzione neutra (su frasi prive di concetti). Tutte le metriche usate sono vere, tranne mean_diff, che comunque è un semplice identificatiore di come cambia la differenza media fra cav score reali e di conrollo
+Nello step 4.1 verifichiamo se i nostri cav si comportano diversamente da quelli fittati su una direzione neutra (su frasi prive di concetti). Tutte le metriche usate sono vere, tranne mean_diff, che comunque è un semplice identificatiore di come cambia la differenza media fra cav score reali e di controllo
 
 
 Step 4.2 verifica se i cav dipendono dalla lungheza del testo invece che dal solo concetto. Utilizza sempre metriche standard, eccezion fatta per len_pos/neg che non è una metrica ma un semplice controllo di bilanciamento. 
@@ -81,12 +81,12 @@ from Claude 3 Sonnet (https://arxiv.org/pdf/2605.29358)
 
 Controllo fra cav e sae, rimosse metriche non difendibili.
 
-Lo Step 9 valuta l'effetto causale e distributivo dell'intervento sulle attivazioni confrontando vettori CAV, colonne o latenti di Sparse Autoencoder e controlli casuali su un sottoinsieme tenuto da parte, salvando poi tabelle dose-risposta e sintesi di crescita e monotonicita tramite correlazione di Spearman. L'accuratezza statistica e ora maggiore perche la baseline casuale usa piu direzioni riducendo la varianza del confronto, le metriche restano ancorate a variazioni osservabili di flip e divergenza KL senza assi semantici euristici, la normalizzazione dei CAV non viene duplicata e il matching dei latenti di controllo gestisce in modo piu robusto i valori mancanti di frequenza.
+Lo Step 9 valuta l'effetto causale e distributivo dell'intervento sulle attivazioni confrontando vettori CAV, colonne o latenti di Sparse Autoencoder e controlli casuali su un sottoinsieme tenuto da parte, salvando poi tabelle dose-risposta e sintesi di crescita e monotonicita tramite correlazione di Spearman. L'accuratezza statistica è ora maggiore perche la baseline casuale usa piu direzioni riducendo la varianza del confronto, le metriche restano ancorate a variazioni osservabili di flip e divergenza KL senza assi semantici euristici, la normalizzazione dei CAV non viene duplicata e il matching dei latenti di controllo gestisce in modo piu robusto i valori mancanti di frequenza.
 
 - STEP 10: Concept presence and concept usage
-L'uso o non uso dei concetti viene estratto in maniera euristica e poco difendibile, meglio usare linear Erasure, cioè rimuovre linearmente tutta l'informazione sul concetto dallo spazio delle attivazioni e e misurare variazioni di loss/accuracy/kl rispetto a rimuovere uno spazio casuale della stessa dimensione. Poi possiamo usare two sided t-test del tcav score rispetto alle direzioni casuali (già fatto prima, ma qui possiamo rapportarla alle metrice di present_used / resistant / spurious / inert)
+L'uso o non uso dei concetti viene estratto in maniera euristica e poco difendibile, meglio usare linear Erasure, cioè rimuovere linearmente tutta l'informazione sul concetto dallo spazio delle attivazioni e misurare variazioni di loss/accuracy/kl rispetto a rimuovere uno spazio casuale della stessa dimensione. Poi possiamo usare two sided t-test del tcav score rispetto alle direzioni casuali (già fatto prima, ma qui possiamo rapportarla alle metrice di present_used / resistant / spurious / inert)
 
-Controlli diversi per SAE e CAB:
+Controlli diversi per SAE e CAV:
 * CAV e SAE_wdec_rank1 hanno media su direzioni casuali
 * SAE_latent_zero ha azzeramento di un latente casuale
 
