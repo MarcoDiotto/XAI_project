@@ -1,0 +1,13 @@
+model,short,concept,cav_auc_min,cav_auc_max,tcav_sig_fdr,pareto_best_lift,pareto_best_layer,pareto_best_alpha,pareto_gt_2sigma,dr_cav_peak_lift,dr_cav_peak_layer,dr_cav_peak_rho,dr_dec_peak_lift,dr_dec_peak_layer,dr_dec_peak_rho,dr_lat_peak_lift,dr_lat_peak_layer,erasure_cav_peak_lift,erasure_cav_peak_layer,erasure_cav_c1_over_c0,erasure_sae_lat_peak_lift,erasure_sae_lat_peak_layer,erasure_sae_lat_c1_over_c0
+RoBERTa Base,RB,has_negation,0.9567,0.9946,9/9,0.1526,L03,4.0,True,0.1495,L03,1.0,0.1704,L07,1.0,0.001,L12,0.0234,L03,6.58,0.0194,L03,20.0
+RoBERTa Base,RB,has_strong_polarity,0.9422,0.954,9/9,0.1961,L07,4.0,True,0.1917,L07,1.0,0.3045,L03,1.0,0.0227,L12,0.0334,L03,1.09,0.0196,L03,6.83
+RoBERTa Base,RB,has_contrast,0.9008,0.9578,7/9,0.0029,L03,-1.0,False,0.0099,L03,0.8,0.0077,L12,0.8,0.0009,L12,-0.0002,L12,0.0,0.0017,L12,0.0
+RoBERTa-FT,RFT,has_negation,0.8895,0.9936,7/9,0.0832,L03,4.0,True,0.0808,L03,1.0,0.2328,L07,1.0,0.0753,L12,0.0118,L03,8.1,0.1443,L12,1.92
+RoBERTa-FT,RFT,has_strong_polarity,0.9009,0.9482,6/9,0.0136,L03,-4.0,False,0.0192,L03,0.4,0.1306,L03,1.0,0.0012,L12,0.0051,L03,0.0,0.0077,L03,3.39
+RoBERTa-FT,RFT,has_contrast,0.8114,0.9655,8/9,0.0033,L07,4.0,False,0.0048,L07,0.0,0.0094,L07,1.0,0.0075,L12,0.0001,L03,0.0,0.0,L03,nan
+DistilBERT Base,DB,has_negation,0.9877,0.993,9/12,0.1578,L02,4.0,True,0.1534,L02,1.0,0.2795,L04,1.0,0.0978,L04,0.0706,L02,6.29,0.1142,L04,7.75
+DistilBERT Base,DB,has_strong_polarity,0.9138,0.9481,10/12,0.0378,L02,4.0,True,0.0334,L02,0.8,0.2812,L04,1.0,0.0321,L06,0.0073,L02,0.0,0.0026,L02,0.0
+DistilBERT Base,DB,has_contrast,0.8997,0.9555,10/12,0.0204,L02,-4.0,False,0.0158,L02,1.0,0.0871,L06,1.0,0.0821,L06,0.0073,L02,7.73,0.0334,L06,2.03
+DistilBERT-FT,DFT,has_negation,0.9761,0.9921,11/12,0.0908,L02,4.0,True,0.0891,L02,1.0,0.0682,L05,1.0,0.0648,L05,0.031,L02,4.03,0.0349,L05,3.42
+DistilBERT-FT,DFT,has_strong_polarity,0.923,0.9568,10/12,0.1491,L02,4.0,True,0.1474,L02,1.0,0.1523,L06,1.0,0.0781,L04,0.0177,L02,1.05,0.0338,L04,0.0
+DistilBERT-FT,DFT,has_contrast,0.8913,0.9679,11/12,0.0346,L02,-4.0,False,0.0343,L02,1.0,0.0405,L06,1.0,0.0148,L05,0.006,L02,3.09,0.0041,L05,1.93

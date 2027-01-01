@@ -92,16 +92,15 @@ Present the main results using tables, figures, or explanation examples
 where appropriate. Compare the solution with the selected baselines.
 
 == Analysis of the Results
-Interpret the results in relation to the research question. Discuss
-explanation quality, strengths, and limitations of the proposed solution.
+Interpret the results in relation to the research question.
+
+== Quality and Limitations
+Discuss explanation quality, strengths, and limitations of the proposed solution.
 
 // ---------- Conclusion ----------
 = Conclusion
 Briefly summarise the contribution and main findings, and suggest
 possible future work.
-
-= Limitations
-Limitations of the paper.
 
 = Way of working
 - AI usage 
