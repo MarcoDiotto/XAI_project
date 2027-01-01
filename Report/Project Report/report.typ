@@ -82,7 +82,7 @@ We combined established XAI methods with new protocols to address our research g
 
 10. *Inspect concept presence versus usage.* Here, concept presence is given by the sentence-level regex labels (with CAV ROC-AUC checking layer encoding), while concept usage is tested by linear erasure on CAVs and unit `W_dec` columns (versus 30 random directions) and SAE latent zeroing (versus 15 frequency-matched latents). We measure the resulting flip rate, accuracy, and KL divergence (overall and split by presence) alongside Step 9 steering lift.
 
-11. *Fine-tune and compare against the baseline.* Here, we apply the exact same pipeline to fine-tuned RoBERTa and DistilBERT to check whether higher accuracy changes concept detection, steering sensitivity, and causal usage.
+Eventually, we apply the exact same pipeline to fine-tuned RoBERTa and DistilBERT to check whether higher accuracy changes concept detection, steering sensitivity, and causal usage.
 
 // ---------- Results ----------
 = Results and Analysis
