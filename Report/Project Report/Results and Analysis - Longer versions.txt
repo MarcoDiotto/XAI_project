@@ -1,0 +1,97 @@
+// ---------- Results ----------
+= Results and Analysis
+
+== Presentation of the Results with the Implemented Solution
+
+We evaluate four transformer models—DistilBERT Base, DistilBERT-FT, RoBERTa Base, and RoBERTa-FT—on the shared DynaSent benchmark under a uniform probing, steering, and ablation protocol.
+
+#rect(width: 100%, inset: 8pt, stroke: (dash: "dashed", paint: luma(140)))[
+  *\[PLACEHOLDER: Table 1\]* — Task baselines, SAE setup, and linear encoding robustness (insert generated Typst table here).
+]
+
+Table 1 reports the task baselines, experimental and SAE configurations, and the robustness of linear concept encoding (ROC-AUC, lexical and length-matched controls, and TCAV outcomes).
+
+#rect(width: 100%, inset: 8pt, stroke: (dash: "dashed", paint: luma(140)))[
+  *\[PLACEHOLDER: Table 2\]* — Core comparison of encoding vs. causality across models and concepts (insert generated Typst table here).
+]
+
+Table 2 consolidates the core comparison between concept encoding and causal evidence across models and concepts, covering minimal pairs, held-out Pareto steering, dose-response summaries, and erasure specificity.
+
+#rect(width: 100%, inset: 8pt, stroke: (dash: "dashed", paint: luma(140)))[
+  *\[PLACEHOLDER: Figure 1\]* — Cross-model hero heatmap (4 models × 3 metrics across Early / Mid / Final depths; insert generated PDF figure here).
+]
+
+Figure 1 provides a unified cross-model overview across the four checkpoints and three metrics (`CAV` ROC-AUC, `CAV` steering $Delta "flip"$, and `SAE_latent_zero` $Delta "flip"$ on $c = 1$) at Early, Mid, and Final target depths. Two visual contrasts stand out immediately: the `CAV` ROC-AUC row stays uniformly high across models, concepts, and depths, whereas the causal rows are comparatively sparse; moreover, causal sensitivity weakens and largely fades out in the final layers (`L05–L06` in DistilBERT and `L12` in RoBERTa).
+
+#rect(width: 100%, inset: 8pt, stroke: (dash: "dashed", paint: luma(140)))[
+  *\[PLACEHOLDER: Figure 2\]* — Dose-response curves on `has_negation` across all four models (insert generated PDF figure here).
+]
+
+Under held-out Pareto steering against random directions (Table 2), only a small fraction of interventions exceed $2 sigma$: 5/24 cells in DistilBERT Base, 6/24 in DistilBERT-FT, 5/18 in RoBERTa Base, and 1/18 in RoBERTa-FT, while final layers remain essentially inert ($"KL" <= 0.0005$). Figure 2 traces the dose-response trade-off on `has_negation` and illustrates a ranking that holds on average across all four models: `sae_dec_add` $>$ `cav_add` $>$ `sae_latent_add` $>$ `matched_latent_ctrl`. In DistilBERT's final layer, individual random latents even surpass their target counterparts—random latent `2238` ($+0.0971$) vs. target `2071` ($+0.0821$) on Base `L06` `has_contrast`, and random latent `2808` ($+0.0140$) vs. target `211` ($+0.0040$) on FT `L06` `has_negation`. Crucially, global steering incurs substantial off-target effects: across all models in `qual2`, 35/42 (83.3%) of the maximum-KL flips (`high_kl_flip_max`) occur on sentences lacking the target concept ($c = 0$).
+
+In erasure (Table 2), the only consistent case of selective necessity across all four models is `has_negation` at the earliest target layer (`L02` in DistilBERT, `L03` in RoBERTa), where rank-1 `CAV` ablation yields $c_1 / c_0$ flip ratios between 4.03× and 8.10×. In early and middle layers, `SAE_latent_zero` achieves noticeably sharper selectivity—for example, reaching $c_1 = 0.0924$ vs. $c_0 = 0.0000$ in RoBERTa-FT `L03` (latent `2707`) and a 20.0× ratio in RoBERTa Base `L03` (latent `4526`). By contrast, `SAE_wdec_rank1` projection is substantially more invasive, reducing accuracy by up to $-0.133$ (RoBERTa-FT `L12`, `has_negation`) and flipping up to 36.8% of $c = 0$ sentences (RoBERTa Base `L07`, `has_negation`). Two inline examples from `qual2` illustrate the contrast between targeted and collateral flips:
+// TODO: insert exact sentence text and predicted-label shift for example #255 from qual2_steering_stratified_examples.csv
+- *On-target flip:* RoBERTa-FT `L03`, `has_negation` steered at $alpha = -4.0$ (example \#255, $"KL" = 3.30$), the only $c = 1$ instance among the maximum-KL flips.
+- *Off-target flip:* RoBERTa Base `L03`, `has_negation` steered at $alpha = +4.0$ on `"This was okay!"` ($c = 0$, $"KL" = 4.21$).
+
+== Analysis of the Results
+
+Across all four models, the results establish a clear dissociation between *linear encoding* and *causal use*. High linear decodability guarantees neither steering leverage nor ablation necessity: `has_contrast` exemplifies information that is readily readable ($"ROC-AUC" = 0.81$–$0.97$) yet causally inert (0/24 minimal-pair flips and near-zero effects under both steering and erasure), whereas `has_negation` is the only concept exhibiting consistent necessity in the early layers of every model. The paradox of `has_strong_polarity` in DistilBERT Base—decodable linearly, yet showing $c_1 = 0.0000$ across all erasure rows—further indicates that a weak classifier can represent polarity-related features without genuinely relying on them in its predictions. At the same time, high AUC scores on neutral lexical controls (`lex_ctrl`, $"AUC" = 0.77$–$0.98$) show that part of the measured linear separability reflects background lexical correlations rather than the target compositional construct.
+
+Model capacity and fine-tuning shape how usable these representations become, though higher task accuracy does not imply easier linear control. In RoBERTa, fine-tuning sharply reduces steering cells exceeding $2 sigma$ (from 5/18 to 1/18) and substantially rotates deep-layer directions (mean `cav_cos` drops to 0.313 at `L12`). In DistilBERT, fine-tuning instead realigns the semantic signature on minimal pairs and shifts linear steering leverage toward `has_strong_polarity`. Scaling from DistilBERT to RoBERTa concentrates logit responsiveness on negation and sharpens early-layer precision under `SAE_latent_zero`, yet still leaves `has_contrast` causally inactive.
+
+Across depth (Figure 1), the `Early` $->$ `Mid` $->$ `Final` trajectory reflects a transition from relatively modular, manipulable representations in early layers—where causal necessity for `has_negation` is concentrated—to rotated, compressed spaces in final layers where global additive steering becomes largely inert.
+
+Finally, comparing dense directions against sparse features highlights the role of intervention scope and rigorous controls. `sae_dec_add` systematically outperforms `cav_add` and `sae_latent_add` because adding a decoder column across *all* tokens exploits a stronger global sensitivity direction than the mean linear `CAV`, whereas `sae_latent_add` acts only on tokens where the latent fires and gains meaningful leverage primarily when `firing_freq` is very high. Matched and null controls (`matched_latent_ctrl` and null erasure) prove decisive here: in the final layers they show that apparent causal leverage can be matched or exceeded by random directions, helping separate mechanisms genuinely used by the model from out-of-distribution perturbations.
+
+== Quality and Limitations
+
+
+
+
+
+
+// ---------- Results ----------
+= Results and Analysis
+
+== Presentation of the Results with the Implemented Solution
+
+We evaluate DistilBERT and RoBERTa, in both base and fine-tuned variants, on DynaSent under a shared probing, steering, and ablation protocol.
+
+#rect(width: 100%, inset: 8pt, stroke: (dash: "dashed", paint: luma(140)))[
+  *[PLACEHOLDER: Table 1]* — Task baselines, SAE setup, and linear encoding robustness.
+]
+
+Table 1 reports task baselines, SAE setup, and linear encoding robustness, including lexical controls, length-matched comparisons, and TCAV outcomes.
+
+#rect(width: 100%, inset: 8pt, stroke: (dash: "dashed", paint: luma(140)))[
+  *[PLACEHOLDER: Table 2]* — Core comparison of encoding vs. causality across models and concepts.
+]
+
+Table 2 compares linear encoding against causal evidence across models and concepts, consolidating minimal pairs, steering, dose-response, and erasure.
+
+#rect(width: 100%, inset: 8pt, stroke: (dash: "dashed", paint: luma(140)))[
+  *[PLACEHOLDER: Figure 1]* — Cross-model hero heatmap across early, mid, and final depths.
+]
+
+Figure 1 provides a unified overview of CAV ROC-AUC, steering flip lift, and SAE latent zeroing across early, mid, and final depths. Linear decodability remains uniformly high across models and depths, whereas causal effects are comparatively sparse and fade out in the final layers.
+
+#rect(width: 100%, inset: 8pt, stroke: (dash: "dashed", paint: luma(140)))[
+  *[PLACEHOLDER: Figure 2]* — Dose-response curves on negation across all models.
+]
+
+Table 2 and Figure 2 cover additive steering, comparing held-out Pareto interventions and dose-response curves for negation across all models against random and matched latent controls, alongside off-target shifts.
+
+Table 2 also reports concept erasure across models, comparing directional CAV ablation, SAE latent zeroing, and decoder-column projection relative to null baselines and target versus non-target flips.
+
+== Analysis of the Results
+
+Across all models, the results reveal a clear dissociation between linear encoding and causal use. High linear decodability ensures neither steering leverage nor ablation necessity: contrast remains readily decodable yet causally inert, whereas negation is the only concept showing consistent early-layer necessity across models. Strong polarity in DistilBERT Base exhibits a similar gap, and high performance on neutral lexical controls indicates that linear separability partly reflects background lexical correlations rather than the target construct.
+
+Higher task accuracy does not translate into easier linear control. Fine-tuning reduces effective linear steering and rotates deep-layer concept directions in RoBERTa, while in DistilBERT it realigns minimal-pair polarity and shifts leverage toward strong polarity. Moving from DistilBERT to RoBERTa strengthens sensitivity to negation and sharpens early-layer SAE ablation selectivity, without making contrast causally active.
+
+Across depth (Figure 1), representations transition from more modular, manipulable states in early layers to rotated, compressed spaces in final layers where global additive steering becomes largely inert.
+
+Comparing dense directions and sparse features highlights the role of intervention scope. Adding a decoder column across all tokens outperforms mean CAV directions and sparse latent additions, since the latter act only where a latent fires and gain leverage mostly when activation frequency is high. Matched and null controls prove essential in the final layers, where random directions can match or exceed target interventions, distinguishing genuine mechanisms from out-of-distribution perturbations.
+
+== Quality and Limitations

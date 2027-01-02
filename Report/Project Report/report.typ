@@ -88,11 +88,81 @@ Eventually, we apply the exact same pipeline to fine-tuned RoBERTa and DistilBER
 = Results and Analysis
 
 == Presentation of the Results with the Implemented Solution
-Present the main results using tables, figures, or explanation examples
-where appropriate. Compare the solution with the selected baselines.
+
+We evaluate DistilBERT and RoBERTa, in both base and fine-tuned variants, on DynaSent under a shared probing, steering, and ablation protocol.
+
+#figure(
+  [
+    #set text(size: 6.8pt)
+    #table(
+      columns: (1.15fr, 1.45fr, 0.95fr, 1.00fr, 1.02fr, 1.22fr, 1.05fr),
+      align: (left, left, center, center, center, center, center),
+      inset: (x: 3.5pt, y: 3.2pt),
+      stroke: none,
+      table.hline(y: 0, stroke: 0.9pt),
+      table.header(
+        [*Model*],
+        [*Target layers (l/L)*],
+        [*Acc / F1 #linebreak() (overall)*],
+        [*Acc R1 / R2 #linebreak() (Δ R1−R2)*],
+        [*CAV ROC-AUC #linebreak() mean [min–max]*],
+        [*Length-match #linebreak() cav\_cos / |ΔAUC|*],
+        [*Neutral filler #linebreak() ctrl (p \< 0.05)*],
+      ),
+      table.hline(y: 1, stroke: 0.55pt),
+      [RoBERTa Base #linebreak() (12L, RB)],
+      [L03 (0.25), L07 (0.58) #linebreak() L12 (1.00)],
+      [0.652 / 0.649],
+      [0.661 / 0.604 #linebreak() (Δ +0.057)],
+      [0.955 #linebreak() [0.901–0.995]],
+      [0.584 [0.41–0.77] #linebreak() max|ΔAUC| 0.020],
+      [lex 24/27 #linebreak() (AUC 0.90–0.97)],
+      [RoBERTa-FT #linebreak() (12L, RFT)],
+      [L03 (0.25), L07 (0.58) #linebreak() L12 (1.00)],
+      [0.777 / 0.774],
+      [0.797 / 0.672 #linebreak() (Δ +0.125)],
+      [0.928 #linebreak() [0.811–0.994]],
+      [0.507 [0.29–0.75] #linebreak() max|ΔAUC| 0.043],
+      [lex 26/27 #linebreak() (AUC 0.77–0.98)],
+      [DistilBERT Base #linebreak() (6L, DB)],
+      [L02 (0.33), L04 (0.67) #linebreak() L05 (0.83), L06 (1.00)],
+      [0.439 / 0.392],
+      [0.434 / 0.460 #linebreak() (Δ -0.025)],
+      [0.952 #linebreak() [0.900–0.993]],
+      [0.563 [0.47–0.69] #linebreak() max|ΔAUC| 0.025],
+      [lex 34/36 #linebreak() (AUC 0.90–0.98)],
+      [DistilBERT-FT #linebreak() (6L, DFT)],
+      [L02 (0.33), L04 (0.67) #linebreak() L05 (0.83), L06 (1.00)],
+      [0.687 / 0.680],
+      [0.699 / 0.625 #linebreak() (Δ +0.074)],
+      [0.955 #linebreak() [0.891–0.992]],
+      [0.570 [0.47–0.74] #linebreak() max|ΔAUC| 0.023],
+      [lex 33/36 #linebreak() (AUC 0.89–0.98)],
+      table.hline(stroke: 0.9pt),
+    )
+  ],
+  caption: [Task baselines and linear encoding robustness.],
+) <tab:setup-encoding>
+
+#figure(image("figures/fig1_hero_heatmap.pdf")) <fig-1>
+
+@fig-1 provides a unified overview of CAV ROC-AUC, steering flip lift, and SAE latent zeroing across early, mid, and final depths. Linear decodability remains uniformly high across models and depths, whereas causal effects are comparatively sparse and fade out in the final layers.
+
+#figure(image("figures/fig2_dose_response.pdf", width: 60%)) <fig-2>
+
+Table 2 and Figure 2 cover additive steering, comparing held-out Pareto interventions and dose-response curves for negation across all models against random and matched latent controls, alongside off-target shifts.
+
+Table 2 also reports concept erasure across models, comparing directional CAV ablation, SAE latent zeroing, and decoder-column projection relative to null baselines and target versus non-target flips.
 
 == Analysis of the Results
-Interpret the results in relation to the research question.
+
+Across all models, the results reveal a clear dissociation between linear encoding and causal use. High linear decodability ensures neither steering leverage nor ablation necessity: contrast remains readily decodable yet causally inert, whereas negation is the only concept showing consistent early-layer necessity across models. Strong polarity in DistilBERT Base exhibits a similar gap, and high performance on neutral lexical controls indicates that linear separability partly reflects background lexical correlations rather than the target construct.
+
+Higher task accuracy does not translate into easier linear control. Fine-tuning reduces effective linear steering and rotates deep-layer concept directions in RoBERTa, while in DistilBERT it realigns minimal-pair polarity and shifts leverage toward strong polarity. Moving from DistilBERT to RoBERTa strengthens sensitivity to negation and sharpens early-layer SAE ablation selectivity, without making contrast causally active.
+
+Across depth (Figure 1), representations transition from more modular, manipulable states in early layers to rotated, compressed spaces in final layers where global additive steering becomes largely inert.
+
+Comparing dense directions and sparse features highlights the role of intervention scope. Adding a decoder column across all tokens outperforms mean CAV directions and sparse latent additions, since the latter act only where a latent fires and gain leverage mostly when activation frequency is high. Matched and null controls prove essential in the final layers, where random directions can match or exceed target interventions, distinguishing genuine mechanisms from out-of-distribution perturbations.
 
 == Quality and Limitations
 Discuss explanation quality, strengths, and limitations of the proposed solution.
