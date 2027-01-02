@@ -89,80 +89,76 @@ Eventually, we apply the exact same pipeline to fine-tuned RoBERTa and DistilBER
 
 == Presentation of the Results with the Implemented Solution
 
-We evaluate DistilBERT and RoBERTa, in both base and fine-tuned variants, on DynaSent under a shared probing, steering, and ablation protocol.
+We evaluate DistilBERT and RoBERTa, in both base and fine-tuned variants, on DynaSent under a shared probing, editing, steering, and ablation protocol.
 
 #figure(
   [
-    #set text(size: 6.8pt)
+    #set text(size: 6.7pt)
     #table(
-      columns: (1.15fr, 1.45fr, 0.95fr, 1.00fr, 1.02fr, 1.22fr, 1.05fr),
-      align: (left, left, center, center, center, center, center),
+      columns: (1.28fr, 0.78fr, 1.06fr, 1.24fr, 1.28fr, 1.32fr),
+      align: (left, center, center, center, center, center),
       inset: (x: 3.5pt, y: 3.2pt),
       stroke: none,
       table.hline(y: 0, stroke: 0.9pt),
       table.header(
         [*Model*],
-        [*Target layers (l/L)*],
         [*Acc / F1 #linebreak() (overall)*],
-        [*Acc R1 / R2 #linebreak() (Δ R1−R2)*],
-        [*CAV ROC-AUC #linebreak() mean [min–max]*],
-        [*Length-match #linebreak() cav\_cos / |ΔAUC|*],
-        [*Neutral filler #linebreak() ctrl (p \< 0.05)*],
+        [*CAV AUC #linebreak() (TCAV FDR)*],
+        [*SAE #linebreak() (NMSE · L0 · dead)*],
+        [*Steering #linebreak() (Pareto · DR lift)*],
+        [*Erasure (neg., early) #linebreak() c1/c0 (Δflip)*],
       ),
       table.hline(y: 1, stroke: 0.55pt),
-      [RoBERTa Base #linebreak() (12L, RB)],
-      [L03 (0.25), L07 (0.58) #linebreak() L12 (1.00)],
+      [RoBERTa Base #linebreak() (12L: L03, L07, L12)],
       [0.652 / 0.649],
-      [0.661 / 0.604 #linebreak() (Δ +0.057)],
-      [0.955 #linebreak() [0.901–0.995]],
-      [0.584 [0.41–0.77] #linebreak() max|ΔAUC| 0.020],
-      [lex 24/27 #linebreak() (AUC 0.90–0.97)],
-      [RoBERTa-FT #linebreak() (12L, RFT)],
-      [L03 (0.25), L07 (0.58) #linebreak() L12 (1.00)],
+      [0.955 [0.90–0.99] #linebreak() TCAV 25/27],
+      [NMSE 0.05–0.06 #linebreak() L0 2.3–2.8% · dead ≤5.0%],
+      [Pareto 5/18 \> 2σ #linebreak() D +0.086 / C +0.053],
+      [CAV 6.6× (+0.023) #linebreak() SAEz 20.0× (+0.019)],
+      [RoBERTa-FT #linebreak() (12L: L03, L07, L12)],
       [0.777 / 0.774],
-      [0.797 / 0.672 #linebreak() (Δ +0.125)],
-      [0.928 #linebreak() [0.811–0.994]],
-      [0.507 [0.29–0.75] #linebreak() max|ΔAUC| 0.043],
-      [lex 26/27 #linebreak() (AUC 0.77–0.98)],
-      [DistilBERT Base #linebreak() (6L, DB)],
-      [L02 (0.33), L04 (0.67) #linebreak() L05 (0.83), L06 (1.00)],
+      [0.928 [0.81–0.99] #linebreak() TCAV 21/27],
+      [NMSE 0.05–0.09 #linebreak() L0 2.6–3.6% · dead ≤1.8%],
+      [Pareto 1/18 \> 2σ #linebreak() D +0.088 / C +0.016],
+      [CAV 8.1× (+0.012) #linebreak() SAEz ∞× (+0.018)],
+      [DistilBERT Base #linebreak() (6L: L02, L04, L05, L06)],
       [0.439 / 0.392],
-      [0.434 / 0.460 #linebreak() (Δ -0.025)],
-      [0.952 #linebreak() [0.900–0.993]],
-      [0.563 [0.47–0.69] #linebreak() max|ΔAUC| 0.025],
-      [lex 34/36 #linebreak() (AUC 0.90–0.98)],
-      [DistilBERT-FT #linebreak() (6L, DFT)],
-      [L02 (0.33), L04 (0.67) #linebreak() L05 (0.83), L06 (1.00)],
+      [0.952 [0.90–0.99] #linebreak() TCAV 29/36],
+      [NMSE 0.04–0.14 #linebreak() L0 2.5–11.8% · dead ≤41.5%],
+      [Pareto 5/24 \> 2σ #linebreak() D +0.111 / C +0.024],
+      [CAV 6.3× (+0.071) #linebreak() SAEz 13.6× (+0.021)],
+      [DistilBERT-FT #linebreak() (6L: L02, L04, L05, L06)],
       [0.687 / 0.680],
-      [0.699 / 0.625 #linebreak() (Δ +0.074)],
-      [0.955 #linebreak() [0.891–0.992]],
-      [0.570 [0.47–0.74] #linebreak() max|ΔAUC| 0.023],
-      [lex 33/36 #linebreak() (AUC 0.89–0.98)],
+      [0.955 [0.89–0.99] #linebreak() TCAV 32/36],
+      [NMSE 0.08–0.25 #linebreak() L0 4.4–11.9% · dead ≤10.8%],
+      [Pareto 6/24 \> 2σ #linebreak() D +0.048 / C +0.031],
+      [CAV 4.0× (+0.031) #linebreak() SAEz 4.0× (+0.002)],
       table.hline(stroke: 0.9pt),
     )
-  ],
-  caption: [Task baselines and linear encoding robustness.],
-) <tab:setup-encoding>
+  ]
+) <tab:summary-results>
 
-#figure(image("figures/fig1_hero_heatmap.pdf")) <fig-1>
+@tab:summary-results consolidates task baselines, linear concept encoding and TCAV outcomes, SAE reconstruction quality, held-out steering alongside mean dose-response lifts, and early-layer negation erasure across all four models.
 
-@fig-1 provides a unified overview of CAV ROC-AUC, steering flip lift, and SAE latent zeroing across early, mid, and final depths. Linear decodability remains uniformly high across models and depths, whereas causal effects are comparatively sparse and fade out in the final layers.
+On manual input edits (minimal-pair additions and removals), negation flips predictions in most cases with larger logit shifts after fine-tuning, strong polarity mainly redistributes mass between neutral and the extreme classes (triggering fewer flips in fine-tuned RoBERTa), and contrast yields no flips in any model despite modest negative-leaning shifts when contrastive connectives are added.
 
-#figure(image("figures/fig2_dose_response.pdf", width: 60%)) <fig-2>
+#figure(image("figures/fig1_hero_heatmap_cutted.pdf", width: 90%)) <fig-1>
 
-Table 2 and Figure 2 cover additive steering, comparing held-out Pareto interventions and dose-response curves for negation across all models against random and matched latent controls, alongside off-target shifts.
+@fig-1 pairs CAV ROC-AUC with steering flip lift and SAE latent zeroing across early, mid, and final depths (in DistilBERT, Layer 5 is excluded). Linear decodability remains uniformly high across models and depths, whereas causal effects are comparatively sparse and fade out in the final layers.
 
-Table 2 also reports concept erasure across models, comparing directional CAV ablation, SAE latent zeroing, and decoder-column projection relative to null baselines and target versus non-target flips.
+@tab:summary-results also summarizes additive steering across held-out Pareto interventions and dose-response comparisons against random and matched latent controls, while off-target shifts concentrate predominantly on sentences lacking the target concept.
+
+For concept erasure, @tab:summary-results isolates early-layer negation for directional CAV ablation and SAE latent zeroing against null baselines, contrasting target versus non-target flips.
 
 == Analysis of the Results
 
 Across all models, the results reveal a clear dissociation between linear encoding and causal use. High linear decodability ensures neither steering leverage nor ablation necessity: contrast remains readily decodable yet causally inert, whereas negation is the only concept showing consistent early-layer necessity across models. Strong polarity in DistilBERT Base exhibits a similar gap, and high performance on neutral lexical controls indicates that linear separability partly reflects background lexical correlations rather than the target construct.
 
-Higher task accuracy does not translate into easier linear control. Fine-tuning reduces effective linear steering and rotates deep-layer concept directions in RoBERTa, while in DistilBERT it realigns minimal-pair polarity and shifts leverage toward strong polarity. Moving from DistilBERT to RoBERTa strengthens sensitivity to negation and sharpens early-layer SAE ablation selectivity, without making contrast causally active.
+Higher task accuracy does not translate into easier linear control. Fine-tuning improves models' causal consistency less than expected: it reduces effective linear steering and rotates deep-layer concept directions in RoBERTa, while in DistilBERT it realigns minimal-pair polarity and shifts leverage toward strong polarity. Moving from DistilBERT to RoBERTa strengthens sensitivity to negation and sharpens early-layer SAE ablation selectivity, without making contrast causally active.
 
-Across depth (Figure 1), representations transition from more modular, manipulable states in early layers to rotated, compressed spaces in final layers where global additive steering becomes largely inert.
+Across depth (@fig-1), representations transition from more modular, manipulable states in early layers to rotated, compressed spaces in final layers where global additive steering becomes largely inert. Consequently, early layers remain the most effective target for causal intervention, retaining both stronger steering leverage and sharper concept selectivity. Furthermore, matched and null controls prove essential in the final layers, where random directions can match or exceed target interventions, whereas early layers exhibit a cleaner signal-to-noise regime that keeps genuine effects clearly separated from chance baselines.
 
-Comparing dense directions and sparse features highlights the role of intervention scope. Adding a decoder column across all tokens outperforms mean CAV directions and sparse latent additions, since the latter act only where a latent fires and gain leverage mostly when activation frequency is high. Matched and null controls prove essential in the final layers, where random directions can match or exceed target interventions, distinguishing genuine mechanisms from out-of-distribution perturbations.
+Eventually, comparing dense directions and sparse features highlights the role of intervention scope: adding a decoder column across all tokens outperforms mean CAV directions and sparse latent additions, since the latter act only where a latent fires and gain leverage mostly when activation frequency is high.
 
 == Quality and Limitations
 Discuss explanation quality, strengths, and limitations of the proposed solution.
